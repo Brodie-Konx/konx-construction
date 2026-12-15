@@ -21,6 +21,48 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const projectPages: Record<string, string> = {
+      "tilt-panel-construction": "Tilt Panel Construction",
+      "commercial-fit-out": "Commercial Fit-Out",
+    };
+    const projectPage = projectPages[formSource as string];
+
+    if (projectPage) {
+      const esc = (v: unknown) =>
+        String(v ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      const row = (label: string, value: string) =>
+        `<tr><td style="padding:8px;font-weight:bold;border-bottom:1px solid #ddd;">${label}</td><td style="padding:8px;border-bottom:1px solid #ddd;">${value}</td></tr>`;
+      const { timeframe } = body;
+
+      await transporter.sendMail({
+        from: `"Konx Website" <${process.env.GMAIL_USER}>`,
+        to: process.env.CONTACT_EMAIL,
+        replyTo: email || undefined,
+        subject: `${projectPage} Enquiry — ${jobType || "Project"} in ${suburb || "Perth"} — ${name}`,
+        html: `
+          <h2>New ${projectPage} Enquiry</h2>
+          <table style="border-collapse:collapse;width:100%;max-width:500px;">
+            ${row("Name", esc(name))}
+            ${company ? row("Company", esc(company)) : ""}
+            ${row("Phone", `<a href="tel:${esc(phone)}">${esc(phone)}</a>`)}
+            ${email ? row("Email", `<a href="mailto:${esc(email)}">${esc(email)}</a>`) : ""}
+            ${row("Location", esc(suburb || "Not provided"))}
+            ${row("Project Type", esc(jobType || "Not specified"))}
+            ${row("Approx. Size", esc(size || "Not specified"))}
+            ${row("Start Timeframe", esc(timeframe || "Not specified"))}
+            ${message ? row("Details", esc(message)) : ""}
+          </table>
+          <p style="color:#888;font-size:12px;margin-top:20px;">Sent from konxconstructiongroup.com (${projectPage} Landing Page)</p>
+        `,
+      });
+
+      return NextResponse.json({ success: true });
+    }
+
     const isLandingPage = formSource === "tilt-panel-repair";
     const isConcreteSlabs = formSource === "concrete-slabs";
 
