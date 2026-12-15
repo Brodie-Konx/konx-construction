@@ -104,7 +104,7 @@ export default function ProjectEnquiryForm({
         </div>
         <div className="lp-form-group">
           <label htmlFor="company">Company</label>
-          <input type="text" id="company" name="company" placeholder="Business name (optional)" />
+          <input type="text" id="company" name="company" placeholder="Optional" />
         </div>
       </div>
       <div className="lp-form-row">

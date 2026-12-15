@@ -69,7 +69,8 @@ export default function TiltPanelConstructionPage() {
         <section className="lp-hero">
           <div className="lp-hero-bg" style={{ backgroundImage: "url(/images/tilt-panel-crane-lift.jpg)" }} />
           <div className="lp-hero-x" aria-hidden="true">X</div>
-          <div className="lp-container">
+          <div className="lp-container lp-hero-grid">
+            <div>
             <div className="lp-eyebrow">Commercial Tilt-Panel Builder · Perth</div>
             <h1>
               Commercial Tilt-Panel Buildings, <span>Built on Time.</span>
@@ -80,10 +81,29 @@ export default function TiltPanelConstructionPage() {
               job on site.
             </p>
             <div className="lp-ctas">
-              <a href="#contact" className="lp-btn lp-btn-primary">Get a Free Project Quote</a>
-              <a href="tel:0478530664" className="lp-btn lp-btn-secondary">Call 0478 530 664</a>
+              <a href="tel:0478530664" className="lp-btn lp-btn-primary">Call 0478 530 664</a>
             </div>
             <div className="lp-tagline">Built on Trust · Delivered on Time</div>
+            <div className="lp-hero-creds">WA Building Contractor BC106830 · $20M Public Liability · <a href="mailto:Info@konxconstructiongroup.com">Info@konxconstructiongroup.com</a></div>
+            </div>
+            <div id="quote" className="lp-hero-form">
+              <ProjectEnquiryForm
+                formSource="tilt-panel-construction"
+                heading="Get a Free Project Quote"
+                projectTypes={[
+                  "Warehouse / Distribution",
+                  "Factory / Workshop",
+                  "Showroom / Retail",
+                  "Extension to Existing Building",
+                  "Office / Warehouse Units",
+                  "Panel Alterations",
+                  "Other",
+                ]}
+                sizeLabel="Approx. Building Size"
+                sizeOptions={["Under 500m²", "500 – 1,000m²", "1,000 – 2,500m²", "2,500m²+", "Not sure yet"]}
+                submitLabel="Request My Quote"
+              />
+            </div>
           </div>
         </section>
 
@@ -246,57 +266,12 @@ export default function TiltPanelConstructionPage() {
             <h2>Planning a Commercial Building?</h2>
             <p>Send us your plans or give us a call. You&apos;ll get a fixed lump-sum price and a clear programme.</p>
             <div className="lp-ctas">
-              <a href="#contact" className="lp-btn lp-btn-primary">Get a Free Project Quote</a>
+              <a href="#quote" className="lp-btn lp-btn-primary">Get a Free Project Quote</a>
               <a href="tel:0478530664" className="lp-btn lp-btn-secondary">Call 0478 530 664</a>
             </div>
           </div>
         </section>
 
-        {/* CONTACT */}
-        <section className="lp-section lp-alt" id="contact">
-          <div className="lp-container">
-            <div className="lp-contact-layout">
-              <div className="lp-contact-info">
-                <h2>Get a Free Project Quote</h2>
-                <p>
-                  Tell us a little about your building and we&apos;ll be in touch within one business day. If you
-                  have drawings, mention it and we&apos;ll arrange to get a copy.
-                </p>
-                <div className="lp-contact-detail">
-                  <strong>Phone:</strong> <a href="tel:0478530664">0478 530 664</a>
-                </div>
-                <div className="lp-contact-detail">
-                  <strong>Email:</strong>{" "}
-                  <a href="mailto:Info@konxconstructiongroup.com">Info@konxconstructiongroup.com</a>
-                </div>
-                <div className="lp-contact-detail">
-                  <strong>Hours:</strong> Mon–Fri, 7:00am – 5:00pm AWST
-                </div>
-                <div className="lp-creds">
-                  Konx Construction Group PTY LTD · Perth, Western Australia
-                  <br />
-                  WA Building Contractor BC106830 · $20M Public Liability
-                </div>
-              </div>
-              <ProjectEnquiryForm
-                formSource="tilt-panel-construction"
-                heading="Project Details"
-                projectTypes={[
-                  "Warehouse / Distribution",
-                  "Factory / Workshop",
-                  "Showroom / Retail",
-                  "Extension to Existing Building",
-                  "Office / Warehouse Units",
-                  "Panel Alterations",
-                  "Other",
-                ]}
-                sizeLabel="Approx. Building Size"
-                sizeOptions={["Under 500m²", "500 – 1,000m²", "1,000 – 2,500m²", "2,500m²+", "Not sure yet"]}
-                submitLabel="Request My Quote"
-              />
-            </div>
-          </div>
-        </section>
 
         <a href="tel:0478530664" className="lp-sticky-call">📞 Call Now — 0478 530 664</a>
       </div>
