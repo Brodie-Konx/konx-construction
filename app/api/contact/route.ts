@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
           .replace(/"/g, "&quot;");
       const row = (label: string, value: string) =>
         `<tr><td style="padding:8px;font-weight:bold;border-bottom:1px solid #ddd;">${label}</td><td style="padding:8px;border-bottom:1px solid #ddd;">${value}</td></tr>`;
-      const { timeframe } = body;
+      const { timeframe, plans } = body;
 
       await transporter.sendMail({
         from: `"Konx Website" <${process.env.GMAIL_USER}>`,
@@ -52,8 +52,9 @@ export async function POST(req: NextRequest) {
             ${email ? row("Email", `<a href="mailto:${esc(email)}">${esc(email)}</a>`) : ""}
             ${row("Location", esc(suburb || "Not provided"))}
             ${row("Project Type", esc(jobType || "Not specified"))}
-            ${row("Approx. Size", esc(size || "Not specified"))}
-            ${row("Start Timeframe", esc(timeframe || "Not specified"))}
+            ${size ? row("Approx. Size", esc(size)) : ""}
+            ${plans ? row("Plans / Design", esc(plans)) : ""}
+            ${timeframe ? row("Start Timeframe", esc(timeframe)) : ""}
             ${message ? row("Details", esc(message)) : ""}
           </table>
           <p style="color:#888;font-size:12px;margin-top:20px;">Sent from konxconstructiongroup.com (${projectPage} Landing Page)</p>
